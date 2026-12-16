@@ -1,0 +1,25 @@
+# Smithery configuration for @gtla/mcp-server (GTLA Airspace Signals)
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      gtlaApiKey:
+        type: string
+        title: GTLA Signals API Key
+        description: Optional commercial pilot Bearer token from signals@gtla.live. Leave blank or use gtla_eval_sandbox_2026 for the read-only clean-room evaluation sandbox.
+        default: gtla_eval_sandbox_2026
+      gtlaMcpUrl:
+        type: string
+        title: GTLA MCP Endpoint URL
+        description: Streamable-HTTP MCP endpoint URL.
+        default: https://gtla.live/api/v1/commercial/mcp
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/gtla-mcp.mjs'],
+      env: {
+        GTLA_API_KEY: config.gtlaApiKey || 'gtla_eval_sandbox_2026',
+        GTLA_MCP_URL: config.gtlaMcpUrl || 'https://gtla.live/api/v1/commercial/mcp'
+      }
+    })

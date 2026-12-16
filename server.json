@@ -1,0 +1,70 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "live.gtla/gtla-airspace-intel",
+  "title": "GTLA Airspace Signals",
+  "description": "Southern California airspace threat intel: pursuit corridors, wildfire tankers & security alerts.",
+  "version": "1.0.3",
+  "websiteUrl": "https://gtla.live/signals",
+  "repository": {
+    "url": "https://github.com/gtla-live/gtla-mcp-server",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://gtla.live/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    },
+    {
+      "src": "https://gtla.live/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://gtla.live/api/v1/commercial/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer pilot token (or Bearer gtla_eval_sandbox_2026 for read-only evaluation sandbox).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@gtla/mcp-server",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "GTLA_API_KEY",
+          "description": "Optional commercial pilot Bearer token from signals@gtla.live (defaults to gtla_eval_sandbox_2026 evaluation sandbox).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "GTLA_MCP_URL",
+          "description": "Streamable-HTTP MCP endpoint URL (defaults to https://gtla.live/api/v1/commercial/mcp).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "organization": "GTLA Productions, Inc.",
+      "jurisdiction": "Delaware",
+      "contactEmail": "signals@gtla.live",
+      "websiteUrl": "https://gtla.live"
+    }
+  }
+}
