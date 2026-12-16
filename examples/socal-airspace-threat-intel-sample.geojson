@@ -1,0 +1,962 @@
+{
+  "type": "FeatureCollection",
+  "name": "GTLA_Signals_SoCal_Airspace_Threat_Intel_Sample",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "evt_pursuit_20261210_0405_a1f48f",
+      "properties": {
+        "eventId": "evt_pursuit_20261210_0405_a1f48f",
+        "eventType": "pursuit_moving",
+        "headline": "I-405 South multi-ship freeway pursuit tracked with CHP CAD and Caltrans D7 closures ahead",
+        "severity": 4,
+        "severityLabel": "High-Impact",
+        "category": "Transportation",
+        "evidenceTier": "corroborated",
+        "areaName": "Sherman Oaks",
+        "county": "Los Angeles",
+        "aircraftCount": 3,
+        "agencies": "LAPD, CHP, Sky5",
+        "basis": "Classified as Transportation · Level 4 (High-Impact) near Sherman Oaks / Bel Air from multi_agency_moving_pursuit. Observed 3 airborne aircraft (3 distinct agencies, 1 LA TV networks, 0 fire ships, 0 Type-1 heavy helitankers). Clean-room agency references attached: CHP CAD.",
+        "denial": "Aerial severity is a triage hint reflecting aviation telemetry and official dispatch convergence only; it does not establish ground casualties, injuries, weapons, property loss, or operational intent.",
+        "provider": "GTLA Productions, Inc. (GTLA Signals)",
+        "consoleUrl": "https://gtla.live/signals/console",
+        "signalsUrl": "https://gtla.live/signals",
+        "mcpEndpoint": "https://gtla.live/api/v1/commercial/mcp",
+        "pilotContact": "signals@gtla.live"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.455136,
+              33.987141
+            ],
+            [
+              -118.453572,
+              33.982039
+            ],
+            [
+              -118.449774,
+              33.977822
+            ],
+            [
+              -118.444319,
+              33.975131
+            ],
+            [
+              -118.438037,
+              33.974376
+            ],
+            [
+              -118.431886,
+              33.975672
+            ],
+            [
+              -118.4268,
+              33.978821
+            ],
+            [
+              -118.423553,
+              33.983344
+            ],
+            [
+              -118.422642,
+              33.988553
+            ],
+            [
+              -118.431725,
+              34.132705
+            ],
+            [
+              -118.43329,
+              34.137807
+            ],
+            [
+              -118.437094,
+              34.142024
+            ],
+            [
+              -118.442559,
+              34.144716
+            ],
+            [
+              -118.448853,
+              34.145471
+            ],
+            [
+              -118.455017,
+              34.144176
+            ],
+            [
+              -118.460112,
+              34.141026
+            ],
+            [
+              -118.463363,
+              34.136502
+            ],
+            [
+              -118.464275,
+              34.131293
+            ],
+            [
+              -118.455136,
+              33.987141
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "evt_hold_20261210_0540_a1f846_chinatown",
+      "properties": {
+        "eventId": "evt_hold_20261210_0540_a1f846_chinatown",
+        "eventType": "responder_long_hold",
+        "headline": "LAPD Air Support (N226LA) holding 22 minutes over Chinatown (15.1x local median, no public online dispatch log)",
+        "severity": 2,
+        "severityLabel": "Triage Lead",
+        "category": "Crime & Conflict",
+        "evidenceTier": "aircraft",
+        "areaName": "Chinatown",
+        "county": "Los Angeles",
+        "aircraftCount": 1,
+        "agencies": "LAPD",
+        "basis": "Classified as Crime & Conflict · Level 2 (Triage Lead) near Chinatown from solo_le_hold_ge_5x_local_median, solo_le_hold_ge_10m_zero_hold_baseline. Observed 1 airborne aircraft (1 distinct agencies, 0 LA TV networks, 0 fire ships, 0 Type-1 heavy helitankers). Hold duration 22.1 min represents 15.1x the local median (1.5 min).",
+        "denial": "No agency has stated what it is. We are reporting the aircraft's recorded hold time against this neighborhood's clean-room flight baseline, not a dispatch or a ground cause.",
+        "provider": "GTLA Productions, Inc. (GTLA Signals)",
+        "consoleUrl": "https://gtla.live/signals/console",
+        "signalsUrl": "https://gtla.live/signals",
+        "mcpEndpoint": "https://gtla.live/api/v1/commercial/mcp",
+        "pilotContact": "signals@gtla.live"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.2383,
+              34.068146
+            ],
+            [
+              -118.241,
+              34.067701
+            ],
+            [
+              -118.24329,
+              34.066433
+            ],
+            [
+              -118.244819,
+              34.064537
+            ],
+            [
+              -118.245356,
+              34.0623
+            ],
+            [
+              -118.244819,
+              34.060063
+            ],
+            [
+              -118.243289,
+              34.058166
+            ],
+            [
+              -118.241,
+              34.056899
+            ],
+            [
+              -118.2383,
+              34.056454
+            ],
+            [
+              -118.2356,
+              34.056899
+            ],
+            [
+              -118.233311,
+              34.058166
+            ],
+            [
+              -118.231781,
+              34.060063
+            ],
+            [
+              -118.231244,
+              34.0623
+            ],
+            [
+              -118.231781,
+              34.064537
+            ],
+            [
+              -118.23331,
+              34.066433
+            ],
+            [
+              -118.2356,
+              34.067701
+            ],
+            [
+              -118.2383,
+              34.068146
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "evt_swarm_20261027_1440_beverly_hills",
+      "properties": {
+        "eventId": "evt_swarm_20261027_1440_beverly_hills",
+        "eventType": "multi_agency_convergence",
+        "headline": "3 competing Los Angeles TV news helicopters stacked tightly over Beverly Hills with zero municipal CAD",
+        "severity": 3,
+        "severityLabel": "Elevated",
+        "category": "Crime & Conflict",
+        "evidenceTier": "aircraft",
+        "areaName": "Beverly Hills",
+        "county": "Los Angeles",
+        "aircraftCount": 3,
+        "agencies": "Sky5, SkyFOX 11 / SkyCAL, AIR7",
+        "basis": "Classified as Crime & Conflict · Level 3 (Elevated) near Beverly Hills from multi_network_news_convergence. Observed 3 airborne aircraft (3 distinct agencies, 3 LA TV networks, 0 fire ships, 0 Type-1 heavy helitankers).",
+        "denial": "We are reporting sustained 3-network broadcast helicopter convergence over a quiet Westside neighborhood, not the target identity, warrant scope, or residential street address.",
+        "provider": "GTLA Productions, Inc. (GTLA Signals)",
+        "consoleUrl": "https://gtla.live/signals/console",
+        "signalsUrl": "https://gtla.live/signals",
+        "mcpEndpoint": "https://gtla.live/api/v1/commercial/mcp",
+        "pilotContact": "signals@gtla.live"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.4004,
+              34.084392
+            ],
+            [
+              -118.405386,
+              34.08357
+            ],
+            [
+              -118.409613,
+              34.081231
+            ],
+            [
+              -118.412437,
+              34.077729
+            ],
+            [
+              -118.413429,
+              34.073599
+            ],
+            [
+              -118.412436,
+              34.06947
+            ],
+            [
+              -118.409612,
+              34.065969
+            ],
+            [
+              -118.405385,
+              34.06363
+            ],
+            [
+              -118.4004,
+              34.062808
+            ],
+            [
+              -118.395415,
+              34.06363
+            ],
+            [
+              -118.391188,
+              34.065969
+            ],
+            [
+              -118.388364,
+              34.06947
+            ],
+            [
+              -118.387371,
+              34.073599
+            ],
+            [
+              -118.388363,
+              34.077729
+            ],
+            [
+              -118.391187,
+              34.081231
+            ],
+            [
+              -118.395414,
+              34.08357
+            ],
+            [
+              -118.4004,
+              34.084392
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "evt_fire_20261016_2035_norte_talega",
+      "properties": {
+        "eventId": "evt_fire_20261016_2035_norte_talega",
+        "eventType": "aerial_fire_attack",
+        "headline": "Type-1 heavy helitanker escalation over Talega / San Clemente (Firehawks + Chinook + Skycrane)",
+        "severity": 5,
+        "severityLabel": "Critical Escalation",
+        "category": "Natural Disasters",
+        "evidenceTier": "corroborated",
+        "areaName": "San Clemente",
+        "county": "Orange",
+        "aircraftCount": 4,
+        "agencies": "OCFA, CAL FIRE, LA Co FD (Helitanker), Fire helicopter",
+        "basis": "Classified as Natural Disasters · Level 5 (Critical Escalation) near San Clemente / Talega from type1_heavy_helitanker_wildfire_armada, multi_ship_aerial_water_drops. Observed 4 airborne aircraft (4 distinct agencies, 0 LA TV networks, 4 fire ships, 2 Type-1 heavy helitankers). Clean-room agency references attached: CAL FIRE, FAA Fire TFR.",
+        "denial": "Aerial severity is a triage hint reflecting aviation telemetry and official dispatch convergence only; it does not establish ground casualties, injuries, weapons, property loss, or operational intent.",
+        "provider": "GTLA Productions, Inc. (GTLA Signals)",
+        "consoleUrl": "https://gtla.live/signals/console",
+        "signalsUrl": "https://gtla.live/signals",
+        "mcpEndpoint": "https://gtla.live/api/v1/commercial/mcp",
+        "pilotContact": "signals@gtla.live"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -117.622345,
+              33.464979
+            ],
+            [
+              -117.624883,
+              33.459473
+            ],
+            [
+              -117.623571,
+              33.453676
+            ],
+            [
+              -117.618801,
+              33.44932
+            ],
+            [
+              -117.612,
+              33.447708
+            ],
+            [
+              -117.6,
+              33.447708
+            ],
+            [
+              -117.59783,
+              33.447861
+            ],
+            [
+              -117.595722,
+              33.448316
+            ],
+            [
+              -117.593735,
+              33.449059
+            ],
+            [
+              -117.591925,
+              33.450069
+            ],
+            [
+              -117.579925,
+              33.458069
+            ],
+            [
+              -117.579779,
+              33.458168
+            ],
+            [
+              -117.579635,
+              33.458268
+            ],
+            [
+              -117.579492,
+              33.458371
+            ],
+            [
+              -117.579352,
+              33.458474
+            ],
+            [
+              -117.573351,
+              33.462974
+            ],
+            [
+              -117.572185,
+              33.46397
+            ],
+            [
+              -117.571181,
+              33.465083
+            ],
+            [
+              -117.570358,
+              33.466294
+            ],
+            [
+              -117.569728,
+              33.467583
+            ],
+            [
+              -117.565727,
+              33.477583
+            ],
+            [
+              -117.565587,
+              33.484045
+            ],
+            [
+              -117.569899,
+              33.489415
+            ],
+            [
+              -117.577117,
+              33.491767
+            ],
+            [
+              -117.584652,
+              33.490256
+            ],
+            [
+              -117.587652,
+              33.488756
+            ],
+            [
+              -117.587973,
+              33.488591
+            ],
+            [
+              -117.588288,
+              33.488417
+            ],
+            [
+              -117.588596,
+              33.488236
+            ],
+            [
+              -117.588898,
+              33.488048
+            ],
+            [
+              -117.602898,
+              33.479048
+            ],
+            [
+              -117.616897,
+              33.470048
+            ],
+            [
+              -117.617221,
+              33.469832
+            ],
+            [
+              -117.617537,
+              33.469608
+            ],
+            [
+              -117.617845,
+              33.469375
+            ],
+            [
+              -117.618143,
+              33.469135
+            ],
+            [
+              -117.619343,
+              33.468135
+            ],
+            [
+              -117.619662,
+              33.467859
+            ],
+            [
+              -117.619969,
+              33.467575
+            ],
+            [
+              -117.620263,
+              33.467281
+            ],
+            [
+              -117.620545,
+              33.466979
+            ],
+            [
+              -117.622345,
+              33.464979
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "evt_watchzone_20261210_1814_burbank_lot",
+      "properties": {
+        "eventId": "evt_watchzone_20261210_1814_burbank_lot",
+        "eventType": "watch_zone_alert",
+        "headline": "Low-altitude media and unscheduled helicopter hover inside Burbank Studio Lot 2.0 km watch-zone",
+        "severity": 2,
+        "severityLabel": "Triage Lead",
+        "category": "Airspace & Security",
+        "evidenceTier": "aircraft",
+        "areaName": "Burbank",
+        "county": "Los Angeles",
+        "aircraftCount": 1,
+        "agencies": "Sky5",
+        "basis": "Classified as Airspace & Security · Level 2 (Triage Lead) near Burbank Studio Lot from solo_media_or_private_watch_zone_hover. Observed 1 airborne aircraft (1 distinct agencies, 1 LA TV networks, 0 fire ships, 0 Type-1 heavy helitankers).",
+        "denial": "Airspace flight pattern only; this does not establish camera direction, whether filming is occurring, or what subject on the ground is of interest.",
+        "provider": "GTLA Productions, Inc. (GTLA Signals)",
+        "consoleUrl": "https://gtla.live/signals/console",
+        "signalsUrl": "https://gtla.live/signals",
+        "mcpEndpoint": "https://gtla.live/api/v1/commercial/mcp",
+        "pilotContact": "signals@gtla.live"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.334,
+              34.166986
+            ],
+            [
+              -118.342319,
+              34.165617
+            ],
+            [
+              -118.34937,
+              34.161717
+            ],
+            [
+              -118.354081,
+              34.155881
+            ],
+            [
+              -118.355734,
+              34.148998
+            ],
+            [
+              -118.354078,
+              34.142115
+            ],
+            [
+              -118.349366,
+              34.136281
+            ],
+            [
+              -118.342316,
+              34.132382
+            ],
+            [
+              -118.334,
+              34.131014
+            ],
+            [
+              -118.325684,
+              34.132382
+            ],
+            [
+              -118.318634,
+              34.136281
+            ],
+            [
+              -118.313922,
+              34.142115
+            ],
+            [
+              -118.312266,
+              34.148998
+            ],
+            [
+              -118.313919,
+              34.155881
+            ],
+            [
+              -118.31863,
+              34.161717
+            ],
+            [
+              -118.325681,
+              34.165617
+            ],
+            [
+              -118.334,
+              34.166986
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "evt_tfr_20270214_2215_superbowl_lxi_sofi",
+      "properties": {
+        "eventId": "evt_tfr_20270214_2215_superbowl_lxi_sofi",
+        "eventType": "tfr_notice",
+        "headline": "Super Bowl LXI SoFi Stadium FAA VIP TFR 7/2027 expanded to 30 nm with 4-agency airspace saturation",
+        "severity": 4,
+        "severityLabel": "High-Impact",
+        "category": "Airspace & Security",
+        "evidenceTier": "corroborated",
+        "areaName": "Inglewood",
+        "county": "Los Angeles",
+        "aircraftCount": 4,
+        "agencies": "LAPD, LASD, Sky5, US Dept. of Energy / NNSA",
+        "basis": "Classified as Airspace & Security · Level 4 (High-Impact) near SoFi Stadium / Inglewood from major_event_multi_agency_saturation, major_tfr_active_or_expanded. Observed 4 airborne aircraft (4 distinct agencies, 1 LA TV networks, 0 fire ships, 0 Type-1 heavy helitankers). Clean-room agency references attached: FAA TFR WFS.",
+        "denial": "Airspace concentration only; simultaneous multi-agency presence around a major venue can reflect planned security staging, rehearsals, or media coverage and does not assert a ground emergency, threat, or suspect.",
+        "provider": "GTLA Productions, Inc. (GTLA Signals)",
+        "consoleUrl": "https://gtla.live/signals/console",
+        "signalsUrl": "https://gtla.live/signals",
+        "mcpEndpoint": "https://gtla.live/api/v1/commercial/mcp",
+        "pilotContact": "signals@gtla.live"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.339,
+              33.998466
+            ],
+            [
+              -118.359755,
+              33.995041
+            ],
+            [
+              -118.377346,
+              33.98529
+            ],
+            [
+              -118.389093,
+              33.970698
+            ],
+            [
+              -118.393209,
+              33.953488
+            ],
+            [
+              -118.389073,
+              33.936282
+            ],
+            [
+              -118.377317,
+              33.921698
+            ],
+            [
+              -118.359735,
+              33.911955
+            ],
+            [
+              -118.339,
+              33.908534
+            ],
+            [
+              -118.318265,
+              33.911955
+            ],
+            [
+              -118.300683,
+              33.921698
+            ],
+            [
+              -118.288927,
+              33.936282
+            ],
+            [
+              -118.284791,
+              33.953488
+            ],
+            [
+              -118.288907,
+              33.970698
+            ],
+            [
+              -118.300654,
+              33.98529
+            ],
+            [
+              -118.318245,
+              33.995041
+            ],
+            [
+              -118.339,
+              33.998466
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fw_surv_a0a36d_1797009720",
+      "properties": {
+        "eventId": "fw_surv_a0a36d_1797009720",
+        "eventType": "fixed_wing_activity",
+        "headline": "Likely sustained fixed-wing patrol orbit near Echo Park, Los Angeles County: CHP Air 51 (N140HP)",
+        "severity": 1,
+        "severityLabel": "Advisory",
+        "category": "Crime & Conflict",
+        "evidenceTier": "tracking",
+        "areaName": "Echo Park",
+        "county": "Los Angeles",
+        "aircraftCount": 1,
+        "agencies": "CHP",
+        "basis": "Observed CHP Air 51 (N140HP) maintain a 1.77 km (1.1 mi) multi-quadrant orbit at 5,201 ft MSL (810° cumulative turn over 420 s across 15 fresh ADS-B fixes), paired with CHP CAD.",
+        "denial": "We are reporting observed aircraft orbit geometry, not the ground target or agency investigation. Fixed-wing sensors often look miles slant-range from the orbit center, and telemetry alone does not identify any ground address, person, or enforcement action.",
+        "provider": "GTLA Productions, Inc. (GTLA Signals)",
+        "consoleUrl": "https://gtla.live/signals/console",
+        "signalsUrl": "https://gtla.live/signals",
+        "mcpEndpoint": "https://gtla.live/api/v1/commercial/mcp",
+        "pilotContact": "signals@gtla.live"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.258772,
+              34.098816
+            ],
+            [
+              -118.267599,
+              34.097361
+            ],
+            [
+              -118.275082,
+              34.09322
+            ],
+            [
+              -118.280081,
+              34.087022
+            ],
+            [
+              -118.281834,
+              34.079712
+            ],
+            [
+              -118.280077,
+              34.072402
+            ],
+            [
+              -118.275077,
+              34.066206
+            ],
+            [
+              -118.267596,
+              34.062066
+            ],
+            [
+              -118.258772,
+              34.060612
+            ],
+            [
+              -118.249948,
+              34.062066
+            ],
+            [
+              -118.242467,
+              34.066206
+            ],
+            [
+              -118.237467,
+              34.072402
+            ],
+            [
+              -118.23571,
+              34.079712
+            ],
+            [
+              -118.237463,
+              34.087022
+            ],
+            [
+              -118.242462,
+              34.09322
+            ],
+            [
+              -118.249945,
+              34.097361
+            ],
+            [
+              -118.258772,
+              34.098816
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fw_tanker_a69072_1797009600",
+      "properties": {
+        "eventId": "fw_tanker_a69072_1797009600",
+        "eventType": "fixed_wing_activity",
+        "headline": "VLAT heavy air-tanker attack near Silverado Canyon, Orange County: 10 Tanker 912 (N522AX)",
+        "severity": 5,
+        "severityLabel": "Critical Escalation",
+        "category": "Natural Disasters",
+        "evidenceTier": "corroborated",
+        "areaName": "Trabuco Canyon",
+        "county": "Orange",
+        "aircraftCount": 2,
+        "agencies": "CAL FIRE, 10 Tanker",
+        "basis": "Observed 10 Tanker 912 (N522AX) descend to 2,150 ft MSL (1450 ft vertical excursion, 357° turn across 8 ADS-B samples), paired with CAL FIRE, FAA Fire TFR.",
+        "denial": "Reflects low-altitude air-tanker flight geometry and official public-domain agency advisories only (crowdsourced and social feeds excluded); telemetry does not verify retardant release volume, active flame perimeter, or mandatory evacuation zones.",
+        "provider": "GTLA Productions, Inc. (GTLA Signals)",
+        "consoleUrl": "https://gtla.live/signals/console",
+        "signalsUrl": "https://gtla.live/signals",
+        "mcpEndpoint": "https://gtla.live/api/v1/commercial/mcp",
+        "pilotContact": "signals@gtla.live"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -117.676934,
+              33.746814
+            ],
+            [
+              -117.678856,
+              33.739524
+            ],
+            [
+              -117.67463,
+              33.732941
+            ],
+            [
+              -117.666279,
+              33.730211
+            ],
+            [
+              -117.657794,
+              33.732639
+            ],
+            [
+              -117.629793,
+              33.751639
+            ],
+            [
+              -117.629729,
+              33.751683
+            ],
+            [
+              -117.629666,
+              33.751726
+            ],
+            [
+              -117.629604,
+              33.75177
+            ],
+            [
+              -117.629541,
+              33.751814
+            ],
+            [
+              -117.61554,
+              33.761814
+            ],
+            [
+              -117.61228,
+              33.765358
+            ],
+            [
+              -117.611023,
+              33.769695
+            ],
+            [
+              -117.611983,
+              33.774084
+            ],
+            [
+              -117.614997,
+              33.777776
+            ],
+            [
+              -117.624997,
+              33.785776
+            ],
+            [
+              -117.629482,
+              33.788118
+            ],
+            [
+              -117.634721,
+              33.788775
+            ],
+            [
+              -117.639839,
+              33.787639
+            ],
+            [
+              -117.643985,
+              33.784899
+            ],
+            [
+              -117.655983,
+              33.772899
+            ],
+            [
+              -117.656163,
+              33.772715
+            ],
+            [
+              -117.656338,
+              33.772528
+            ],
+            [
+              -117.656507,
+              33.772338
+            ],
+            [
+              -117.656672,
+              33.772145
+            ],
+            [
+              -117.66667,
+              33.760145
+            ],
+            [
+              -117.666738,
+              33.760063
+            ],
+            [
+              -117.666805,
+              33.75998
+            ],
+            [
+              -117.666871,
+              33.759897
+            ],
+            [
+              -117.666936,
+              33.759814
+            ],
+            [
+              -117.676934,
+              33.746814
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

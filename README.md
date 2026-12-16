@@ -10,6 +10,10 @@ Connect Claude Desktop, Cursor, Windsurf, Antigravity, Goose, Cline, or any MCP-
 - **Distribution:** The npm quickstart below requires the public `@gtla/mcp-server` package to be available. Alternatively, connect directly via Streamable HTTP (`POST https://gtla.live/api/v1/commercial/mcp`).
 - **Instant evaluation sandbox:** Works out of the box with zero signup in deterministic clean-room `evaluation_sandbox` mode (`gtla_eval_sandbox_2026`).
 - **Live commercial pilot cutover:** Set `GTLA_API_KEY` (`gtla_live_*`) to unlock `/api/v1/commercial/events`, `/watch-zones`, `/webhooks`, and live MCP events once commercial ADS-B feeds are enabled (`signals@gtla.live`).
+- **GIS & Esri ArcGIS / QGIS RFC-7946 GeoJSON Feed:**
+  - Interactive Map Preview: [`examples/socal-airspace-threat-intel-sample.geojson`](https://github.com/gtla-live/gtla-mcp-server/blob/main/examples/socal-airspace-threat-intel-sample.geojson)
+  - Direct Esri ArcGIS Online / QGIS Layer URL (`Add Layer from Web -> GeoJSON`): `https://raw.githubusercontent.com/gtla-live/gtla-mcp-server/main/examples/socal-airspace-threat-intel-sample.geojson`
+  - Live Browser Command Console & Unlimited `.geojson` Exporter: [`https://gtla.live/signals/console`](https://gtla.live/signals/console)
 
 ---
 
