@@ -1,23 +1,40 @@
-# `@gtla/mcp-server` — GTLA Airspace Signals MCP Connector
+<p align="left">
+  <a href="https://gtla.live/signals">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/gtla-signals-wordmark-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/gtla-signals-wordmark-light.svg" />
+      <img alt="GTLA Signals" src="./assets/gtla-signals-wordmark-light.svg" width="242" height="40" />
+    </picture>
+  </a>
+</p>
 
-[![mcptry](https://mcptry.com/badge/live.gtla/gtla-airspace-intel)](https://mcptry.com/servers/live.gtla/gtla-airspace-intel) [![npm](https://img.shields.io/npm/v/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server)
+# `@gtla/mcp-server` — GTLA Signals MCP Connector
 
-Dependency-free `stdio`-to-HTTP Model Context Protocol (`2025-03-26`) connector for **GTLA Airspace Signals** ([`https://gtla.live/signals`](https://gtla.live/signals)), provided by **GTLA Productions, Inc.** (`GTLA.Live`).
+[![mcptry](https://mcptry.com/badge/live.gtla/gtla-airspace-intel)](https://mcptry.com/servers/live.gtla/gtla-airspace-intel) [![npm](https://img.shields.io/npm/v/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server)
 
-Connect Claude Desktop, Cursor, Windsurf, Antigravity, Goose, Cline, or any MCP-compatible AI agent to Southern California public-safety rotorcraft inside GTLA's 80 nm Greater LA telemetry circle (plus 58-county California wildfire text feeds; central San Diego is outside live telemetry), moving freeway pursuit vectors, Type-1 wildfire helitanker & fixed-wing air-tanker escalations, multi-tenant REST Watch-Zones & webhooks, and dwell baselines across 332 Southern California areas.
+**Stop staring at raw ADS-B dots—and skip six months of building it in-house.**
 
-- **Zero dependencies:** Pure Node.js `>= 18` ESM using built-in `fetch`.
-- **Distribution:** The npm quickstart below requires the public `@gtla/mcp-server` package to be available. Alternatively, connect directly via Streamable HTTP (`POST https://gtla.live/api/v1/commercial/mcp`).
-- **Instant evaluation sandbox:** Works out of the box with zero signup in deterministic clean-room `evaluation_sandbox` mode (`gtla_eval_sandbox_2026`).
-- **Live commercial pilot cutover:** Set `GTLA_API_KEY` (`gtla_live_*`) to unlock `/api/v1/commercial/events`, `/watch-zones`, `/webhooks`, and live MCP events once commercial ADS-B feeds are enabled (`signals@gtla.live`).
-- **GIS & Esri ArcGIS / QGIS RFC-7946 GeoJSON Feed:**
-  - Interactive Map Preview: [`examples/socal-airspace-threat-intel-sample.geojson`](https://github.com/gtla-live/gtla-mcp-server/blob/main/examples/socal-airspace-threat-intel-sample.geojson)
-  - Direct Esri ArcGIS Online / QGIS Layer URL (`Add Layer from Web -> GeoJSON`): `https://raw.githubusercontent.com/gtla-live/gtla-mcp-server/main/examples/socal-airspace-threat-intel-sample.geojson`
-  - Live Browser Command Console & Unlimited `.geojson` Exporter: [`https://gtla.live/signals/console`](https://gtla.live/signals/console)
+Raw commercial flight data feeds typically run **$33,000+/year** before your team writes a single line of orbit detection, multi-agency roster curation, or neighborhood baseline math—and consumer trackers like Flightradar24 and FlightAware filter out FAA LADD/PIA police and government aircraft. **GTLA Signals** ([`gtla.live/signals`](https://gtla.live/signals)) plugs finished, clean-room Southern California airspace threat intelligence into your AI agents, GSOC, or routing pipeline in **60 seconds** via this zero-dependency `stdio`-to-HTTP MCP (`2025-03-26`) connector, native Streamable HTTP, REST, and HMAC-SHA256 webhooks.
+
+### Why Teams Choose GTLA Signals
+- **Multi-agency Southern California coverage (not just LAPD):** Tracks public-safety rotorcraft and fixed-wing aircraft across **LAPD, LASD Aero Bureau, CHP Air Operations, encrypted Orange County (OCSD, Anaheim, Huntington Beach), Burbank-Glendale, Pasadena, Long Beach, Riverside & San Bernardino Sheriff, Ventura County Sheriff, CAL FIRE, and OCFA** inside GTLA's 80 nm Greater LA telemetry circle—paired with **58-county California wildfire incident feeds** *(San Diego County and statewide two-circle expansion available on our multi-metro tier)*.
+- **Neighborhood-calibrated anomaly detection:** In our audit of 289 LA neighborhood rollups (`1,871` LAPD visits), roughly **70%** of sustained 10+ minute holds had zero public dispatch row. Normal dwell time varies wildly block by block (e.g., **Beverly Hills 72 s** median vs. **Watts 5.0–17.1 min**)—so routine patrols stay silent while real incidents fire immediately.
+- **Explicit `Airspace Perimeter Cleared` (`groundClearanceVerified: false`):** Departure events report airborne orbit clearance separately from ground status so automated fleets and GSOCs never mistake a departing helicopter for an open street while patrol cars or tape remain on scene.
+- **Super Bowl LXI (Feb 2027) & LA28 Watch-Zone Packs:** Pre-built temporary event perimeters, TFR awareness, and 24/7 push webhooks alongside standing campus, estate, and corridor Watch-Zones.
+- **Verified on the Official MCP Registry & zero dependencies:** Pure Node.js `>= 18` ESM using built-in `fetch`, with an instant clean-room evaluation sandbox (`gtla_eval_sandbox_2026`) and live licensed commercial ADS-B/MLAT telemetry ready for 30-day pilot cutover.
 
 ---
 
-## Quickstart (Claude Desktop / Cursor / Windsurf / Antigravity)
+## Try Asking Your AI Agent (60-Second Sandbox)
+
+Once connected, try prompts like:
+- *"Are there any active freeway pursuits or abnormal helicopter holds near Burbank or Sherman Oaks right now?"*
+- *"Check the airspace risk and normal helicopter dwell baseline at `34.0736, -118.4004` (Beverly Hills)."*
+- *"Are any fixed-wing wildfire air tankers or law-enforcement surveillance planes currently orbiting Southern California?"*
+
+---
+
+## Quickstart (Claude Desktop / Cursor / Windsurf / Antigravity / Cline / Goose)
 
 ### Option A — `stdio` via `npx` (works in every MCP client)
 
@@ -53,23 +70,33 @@ Connect Claude Desktop, Cursor, Windsurf, Antigravity, Goose, Cline, or any MCP-
 
 ---
 
+## GIS & Esri ArcGIS / QGIS RFC-7946 GeoJSON Feed
+
+- **Interactive Map Preview:** [`examples/socal-airspace-threat-intel-sample.geojson`](https://github.com/gtla-live/gtla-mcp-server/blob/main/examples/socal-airspace-threat-intel-sample.geojson)
+- **Direct Esri ArcGIS Online / QGIS Layer URL (`Add Layer from Web -> GeoJSON`):** `https://raw.githubusercontent.com/gtla-live/gtla-mcp-server/main/examples/socal-airspace-threat-intel-sample.geojson`
+- **Live Browser Command Console & `.geojson` Exporter:** [`https://gtla.live/signals/console`](https://gtla.live/signals/console)
+
+---
+
 ## Available Read-Only MCP Tools (6)
 
 | Tool | Purpose |
 | :--- | :--- |
-| `get_socal_active_events` | Active Southern California airspace events (moving pursuits, long police holds, news helicopter convergence, wildfire drops, Watch-Zone triggers, FAA TFRs, fixed-wing orbits) with 1–5 severity hints, RFC-7946 GeoJSON polygons, and 20-second verification packets. |
+| `get_socal_active_events` | Active Southern California airspace events (moving pursuits, sustained law-enforcement holds, news helicopter convergence, wildfire drops, Watch-Zone triggers, FAA TFRs, fixed-wing orbits) with 1–5 severity hints, RFC-7946 GeoJSON polygons, and 20-second verification packets. |
 | `check_location_airspace_risk` | Evaluates active helicopter/fixed-wing risk, Watch-Zone hover activity, public-domain dispatch matches, and local neighborhood dwell baseline around any Southern California `(lat, lon)` coordinate. |
-| `get_active_pursuit_corridors` | Projects moving airborne pursuit tracks forward into spherical `gtla_vector` GeoJSON polygons with CHP CAD hazards (Caltrans CWWP2 highway signs/cameras run in deterministic sandbox fixtures only). |
-| `get_area_baseline` | Returns historical per-agency helicopter dwell baselines (`LAPD`, `LASD`, `CHP`, `FIRE`, `NEWS`) across 332 Southern California neighborhoods (central San Diego currently excluded; live commercial rollups require `>= 8` clean visits). |
+| `get_active_pursuit_corridors` | Projects moving airborne pursuit tracks forward into clean-room spherical `gtla_vector` GeoJSON polygons with CHP CAD hazards ahead (zero Google Routes redistribution; Caltrans CWWP2 highway signs/cameras run in deterministic sandbox fixtures only). |
+| `get_area_baseline` | Returns historical per-agency helicopter dwell baselines (`LAPD`, `LASD`, `CHP`, `FIRE`, `NEWS`) across 332 Southern California neighborhoods (central San Diego currently excluded from live 80 nm circle; live commercial rollups require `>= 8` clean visits). |
 | `get_fixed_wing_activity` | Tracks law-enforcement fixed-wing surveillance orbits and CAL FIRE / VLAT heavy air-tanker drops while dropping commercial airliners and scrubbing private planes to `Private aircraft`. |
-| `prepare_pilot_request` | Generates a ready-to-forward plain-English **Executive Pilot Brief** and pre-filled `mailto:signals@gtla.live` link tailored to your organization, use case, and target corridor (`0` outbound network calls). |
+| `prepare_pilot_request` | Generates a ready-to-forward plain-English **Executive Pilot Brief** tailored to your organization, use case, and target corridor (`0` outbound network calls). |
 
 ---
 
 ## Commercial REST Endpoints (Multi-Tenant Live Tier)
 
+Set `GTLA_API_KEY` (`gtla_live_*`) from a 30-day pilot or annual subscription to unlock live endpoints:
+
 - `GET /api/v1/commercial/status` — service health, `80 nm` coverage metadata, and authenticated tier capabilities
-- `GET /api/v1/commercial/events` — clean-room detected commercial events (`evaluation_sandbox` or live commercial feed when active)
+- `GET /api/v1/commercial/events` — clean-room detected commercial events (`evaluation_sandbox` or live commercial feed)
 - `POST / GET / DELETE /api/v1/commercial/watch-zones` — per-API-key circle/polygon Watch-Zone geofence CRUD
 - `POST / GET / DELETE /api/v1/commercial/webhooks` & `POST .../test` — SSRF-hardened signed HTTPS HMAC-SHA256 webhook registration and synthetic delivery test
 
@@ -78,12 +105,13 @@ Connect Claude Desktop, Cursor, Windsurf, Antigravity, Goose, Cline, or any MCP-
 ## Privacy, Epistemology & Clean-Room Guarantees
 
 - **Private citizens stay private:** Individual and personal-trust FAA registrations scrub unconditionally to `"Private helicopter"` or `"Private aircraft"` (`redacted: true`, null owner fields, non-reversible `redacted_*` hex IDs). Medical air ambulances are excluded from security hover alerts.
-- **Observed geometry vs. verified ground facts:** Automated outputs separate observed aircraft flight patterns from official public-domain government dispatches (`evidenceTier`: `aircraft`, `on-scene`, `tracking`, `corroborated`) and never claim unverified ground causes or casualties.
-- **Clean-room commercial licensing:** Built strictly from commercially licensed ADS-B/MLAT telemetry (when live) and authorized U.S. federal (`17 U.S.C. § 105`: FAA TFR/NAS, NIFC WFIGS, NOAA GOES-18/VIIRS, NWS, USGS) plus California state/local public records (CHP CAD, CAL FIRE, LAFD/VCFD/San Diego Fire-Rescue CAD; Caltrans CWWP2 & Cal OES remain sandbox-only in this release). Watch Duty, OpenSky, broadcast TV streams, Google Routes polylines, and social scrapers are hard-excluded.
+- **Observed geometry vs. verified ground facts:** Automated outputs separate observed aircraft flight patterns from official public-domain government dispatches (`evidenceTier`: `aircraft`, `on-scene`, `tracking`, `corroborated`), never claim unverified ground causes or casualties, and tag departure events with `groundClearanceVerified: false`.
+- **Clean-room commercial licensing:** Powered strictly by commercially licensed ADS-B/MLAT telemetry and authorized U.S. federal (`17 U.S.C. § 105`: FAA TFR/NAS, NIFC WFIGS, NOAA GOES-18/VIIRS, NWS, USGS) plus California state/local public records (CHP CAD, CAL FIRE, structured LAFD/VCFD facts). Watch Duty, OpenSky, scanner audio transcripts, broadcast TV streams, Google Routes polylines, and social scrapers are hard-excluded.
 
-## Interactive Sandbox & 30-Day Pilot Provisioning
+## Interactive Sandbox & 30-Day Clean-Room Pilot
 
-- Interactive browser simulator & enterprise capabilities: [`https://gtla.live/signals`](https://gtla.live/signals)
-- MCP descriptor: [`https://gtla.live/.well-known/mcp.json`](https://gtla.live/.well-known/mcp.json)
-- A2A Agent Card: [`https://gtla.live/.well-known/agent.json`](https://gtla.live/.well-known/agent.json)
-- Commercial pilot onboarding: [`signals@gtla.live`](mailto:signals@gtla.live) (GTLA Productions, Inc. · GTLA.Live)
+- **Overview & 3-field pilot request form:** [`https://gtla.live/signals#request-pilot`](https://gtla.live/signals#request-pilot)
+- **Live Command Console:** [`https://gtla.live/signals/console`](https://gtla.live/signals/console)
+- **MCP descriptor:** [`https://gtla.live/.well-known/mcp.json`](https://gtla.live/.well-known/mcp.json)
+- **A2A Agent Card:** [`https://gtla.live/.well-known/agent.json`](https://gtla.live/.well-known/agent.json)
+- **Commercial inquiries:** [`signals@gtla.live`](mailto:signals@gtla.live) (GTLA Productions, Inc. · GTLA.Live)
