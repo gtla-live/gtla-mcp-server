@@ -1,31 +1,6 @@
 {
-  "$schema": "https://glama.ai/mcp/schemas/connector.json",
-  "name": "GTLA Airspace Signals",
-  "namespace": "gtla-live",
-  "slug": "gtla-airspace-intel",
-  "description": "Clean-room Southern California commercial airspace intelligence MCP server from GTLA Productions, Inc. (GTLA.Live): police/sheriff orbits inside GTLA's 80 nm LA telemetry circle, gtla_vector freeway pursuit corridors with CHP CAD overlays (plus deterministic Caltrans CWWP2 sandbox fixtures), 58-county wildfire helitanker & fixed-wing air-tanker drops with NIFC WFIGS & NOAA thermal fusion, multi-tenant REST Watch-Zones & signed webhooks, RFC-7946 GeoJSON impact polygons, and 332 neighborhood dwell baselines.",
-  "homepage": "https://gtla.live/signals",
-  "documentation": "https://gtla.live/llms.txt",
-  "license": "MIT",
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": [
-    {
-      "name": "GTLA Productions, Inc.",
-      "email": "signals@gtla.live",
-      "url": "https://gtla.live/signals"
-    }
-  ],
-  "categories": [
-    "location",
-    "security",
-    "news",
-    "monitoring"
-  ],
-  "environmentVariables": [
-    {
-      "name": "GTLA_API_KEY",
-      "description": "Optional commercial pilot Bearer token provisioned via signals@gtla.live. Defaults to gtla_eval_sandbox_2026 (read-only evaluation sandbox).",
-      "required": false,
-      "default": "gtla_eval_sandbox_2026"
-    }
+    "gtla-live"
   ]
 }

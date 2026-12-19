@@ -10,7 +10,7 @@
 
 # `@gtla/mcp-server` — GTLA Signals MCP Connector
 
-[![mcptry](https://mcptry.com/badge/live.gtla/gtla-airspace-intel)](https://mcptry.com/servers/live.gtla/gtla-airspace-intel) [![npm](https://img.shields.io/npm/v/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server)
+[![mcptry](https://mcptry.com/badge/live.gtla/gtla-airspace-intel)](https://mcptry.com/servers/live.gtla/gtla-airspace-intel) [![gtla-live/gtla-mcp-server MCP server](https://glama.ai/mcp/servers/gtla-live/gtla-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/gtla-live/gtla-mcp-server) [![npm](https://img.shields.io/npm/v/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server)
 
 **Stop staring at raw ADS-B dots—and skip six months of building it in-house.**
 
