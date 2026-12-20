@@ -329,6 +329,66 @@ const OFFLINE_TOOL_CATALOG = [
     },
   },
   {
+    name: "get_utility_powerline_patrols",
+    title: "Get Utility Powerline Patrols & Wildfire Risk Activity",
+    readOnlyHint: true,
+    description:
+      "Check low-altitude electric-utility and grid-contractor helicopter patrols (such as Southern California Edison, SDG&E, LADWP Power Patrol, and PJ Helicopters) over wildland-urban canyon corridors in Southern California. Use this when wildfire insurers, reinsurers, subrogation teams, or risk analysts want early warning of stopped pole-fault hovers (35 knots or slower below 1,200 ft for 2+ minutes) or slow transmission-line sweeps (60 knots or slower below 1,500 ft for 3+ minutes), paired with public-domain Cal OES power or PSPS outage records and NWS Red Flag fire-weather warnings. Medical air ambulances, police units, news helicopters, and private citizen aircraft are excluded strictly (zero private owner PII). Reports observed flight geometry and official public records only: never asserts electrical arcing, equipment failure, ignition cause, or utility liability. Read-only; runs in the free evaluation sandbox by default.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        patternModes: {
+          type: "array",
+          items: {
+            type: "string",
+            enum: ["pole_fault_hover", "corridor_patrol_sweep"],
+          },
+          description:
+            "Optional flight-pattern filter: pole_fault_hover (stopped on a specific tower or span) or corridor_patrol_sweep (low-and-slow sweep along a transmission line).",
+        },
+        minSeverity: {
+          type: "integer",
+          minimum: 1,
+          maximum: 5,
+          description:
+            "Optional minimum aerial severity hint (1 = Advisory through 5 = Critical Escalation).",
+        },
+        onlyRedFlag: {
+          type: "boolean",
+          default: false,
+          description:
+            "When true, return only patrols occurring inside an active NWS Red Flag fire-weather warning.",
+        },
+        onlyWithOutage: {
+          type: "boolean",
+          default: false,
+          description:
+            "When true, return only patrols paired with a nearby Cal OES power or PSPS outage record.",
+        },
+        includeImpactPolygon: {
+          type: "boolean",
+          default: true,
+          description:
+            "When true (default), include a map-ready GeoJSON (RFC-7946) patrol footprint polygon for ArcGIS, QGIS, or underwriting archives.",
+        },
+        includeVerificationPacket: {
+          type: "boolean",
+          default: true,
+          description:
+            "When true (default), include a 20-second verification checklist separating observed flight geometry from official outage/weather records and explicit non-liability denials.",
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Get Utility Powerline Patrols & Wildfire Risk Activity",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  {
     name: "prepare_pilot_request",
     title: "Prepare 30-Day Commercial Pilot Executive Brief",
     readOnlyHint: true,
@@ -424,7 +484,7 @@ function handleOfflineSingleMessage(msg) {
           version: SERVER_VERSION,
         },
         instructions:
-          "GTLA Signals connects your AI assistant to Southern California airspace alerts: police helicopter holds, moving freeway chase corridors, wildfire air tankers, site risk checks, and neighborhood dwell baselines inside Greater LA's 80 nm circle (plus 58-county California wildfire feeds; central San Diego is outside live telemetry). Start with get_socal_active_events for a regional overview, check_location_airspace_risk for one address or venue, or get_active_pursuit_corridors for approaching chases. Runs free in the read-only evaluation sandbox today; email signals@gtla.live or visit https://gtla.live/signals for a 30-day live pilot key.",
+          "GTLA Signals connects your AI assistant to Southern California airspace alerts: police helicopter holds, moving freeway chase corridors, wildfire air tankers, electric-utility powerline fault patrols (for wildfire insurers and subrogation desks), site risk checks, and neighborhood dwell baselines inside Greater LA's 80 nm circle (plus 58-county California wildfire feeds; central San Diego is outside live telemetry). Start with get_socal_active_events for a regional overview, check_location_airspace_risk for one address or venue, get_active_pursuit_corridors for approaching chases, or get_utility_powerline_patrols for Red Flag / outage grid inspections. Runs free in the read-only evaluation sandbox today; email signals@gtla.live or visit https://gtla.live/signals for a 30-day live pilot key.",
         _meta: {
           feedMode: "evaluation_sandbox",
           cleanRoomVerified: true,

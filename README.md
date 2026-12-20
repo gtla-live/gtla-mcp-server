@@ -99,7 +99,7 @@ Once connected, ask your AI assistant:
 
 ---
 
-## Available Read-Only Tools (6)
+## Available Read-Only Tools (7)
 
 | Tool | What it does |
 | :--- | :--- |
@@ -108,6 +108,7 @@ Once connected, ask your AI assistant:
 | `get_active_pursuit_corridors` | Tracks active moving chases and projects where they are headed over the next 1 to 20 minutes as a GeoJSON corridor, paired with nearby aircraft ETAs and official CHP road-hazard dispatches ahead. *(Caltrans overhead sign/camera overlays currently run in sandbox preview mode.)* |
 | `get_area_baseline` | Shows normal historical helicopter visit lengths (median, p95, p99, max, and 10+/20+ minute frequencies) by agency (`LAPD`, `LASD`, `CHP`, `FIRE`, `NEWS`) across 332 Greater LA areas. Returns `null` when fewer than 8 clean visits exist. |
 | `get_fixed_wing_activity` | Finds law-enforcement surveillance planes and wildfire Air Attack or heavy air-tanker drops across Southern California while ignoring commercial airliners and masking private planes as `"Private aircraft"`. |
+| `get_utility_powerline_patrols` | Tracks low-altitude electric-utility and grid-contractor helicopter hovers and canyon transmission sweeps (SCE, SDG&E, LADWP, PJ Helicopters) paired with Cal OES outage and NWS Red Flag fire-weather warnings for wildfire insurers and subrogation desks (never asserts ignition cause or liability). |
 | `prepare_pilot_request` | Creates a ready-to-forward plain-English 30-day pilot summary and pre-filled `mailto:signals@gtla.live` link tailored to your team, use case, and corridor. Makes zero outbound network calls. |
 
 ---
