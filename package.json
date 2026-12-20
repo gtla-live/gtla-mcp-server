@@ -1,7 +1,7 @@
 {
   "name": "@gtla/mcp-server",
   "version": "1.0.0",
-  "description": "Dependency-free stdio-to-HTTP Model Context Protocol (MCP) connector for GTLA Airspace Signals — clean-room Greater LA (80 nm telemetry) helicopter, pursuit corridor, 58-county wildfire helitanker, and 332-area neighborhood dwell baseline intelligence.",
+  "description": "Live Greater Los Angeles airspace alerts for AI agents and security teams: police helicopter holds, freeway chase corridors, wildfire air tankers, site risk checks, Watch-Zones, and GeoJSON maps with a free zero-signup sandbox.",
   "license": "MIT",
   "type": "module",
   "author": "GTLA Productions, Inc. <signals@gtla.live>",
@@ -37,11 +37,20 @@
     "airspace",
     "southern-california",
     "los-angeles",
+    "helicopter",
+    "pursuit",
+    "wildfire",
+    "security-alerts",
+    "threat-intelligence",
     "physical-risk",
     "gsoc",
-    "webhooks",
+    "emergency-response",
+    "public-safety",
+    "aviation",
+    "adsb",
+    "tfr",
     "geojson",
-    "wildfire",
-    "adsb"
+    "arcgis",
+    "webhooks"
   ]
 }

@@ -70,7 +70,7 @@ const OFFLINE_TOOL_CATALOG = [
     title: "Get Active Southern California Airspace Events",
     readOnlyHint: true,
     description:
-      "Returns currently active clean-room Southern California airspace events (moving pursuits, unexplained responder long holds, multi-network news swarms, aerial fire escalations, watch-zone triggers, FAA TFR notices, and fixed-wing tactical orbits/air-tanker drops), enriched with 1-to-5 aerial severity hints, RFC-7946 GeoJSON impact polygons, and 20-second Editor Verification Packets.",
+      "List active Southern California airspace alerts right now, including moving freeway chases, unusually long police helicopter holds, multi-network news helicopter swarms, wildfire air drops, Watch-Zone triggers, FAA flight restrictions (TFRs), and law-enforcement or air-tanker plane orbits. Use this for a regional overview before drilling into a single site or chase. Each alert includes a 1-to-5 severity hint (advisory only, never asserting ground causes), an optional map-ready GeoJSON impact zone (RFC-7946), and an optional 20-second verification checklist separating observed flight patterns from official public-record matches. Read-only; runs in the free evaluation sandbox by default.",
     inputSchema: {
       type: "object",
       properties: {
@@ -88,32 +88,33 @@ const OFFLINE_TOOL_CATALOG = [
               "fixed_wing_activity",
             ],
           },
-          description: "Optional list of commercial event types to include.",
+          description:
+            "Optional alert-type filter. Examples: ['pursuit_moving'] for active chases, or ['aerial_fire_attack', 'tfr_notice'] for wildfire response and flight restrictions.",
         },
         counties: {
           type: "array",
           items: { type: "string" },
           description:
-            "Optional Southern California county filter (Los Angeles, Orange, Ventura, Riverside, San Bernardino, Santa Barbara, Kern, San Diego).",
+            "Optional Southern California county filter (Los Angeles, Orange, Ventura, Riverside, San Bernardino, Santa Barbara, Kern, San Diego). Omit to scan all counties.",
         },
         minSeverity: {
           type: "integer",
           minimum: 1,
           maximum: 5,
           description:
-            "Optional minimum aerial severity hint level (1 Advisory through 5 Critical Escalation).",
+            "Optional minimum aerial severity hint (1 = Advisory, 2 = Triage Lead, 3 = Elevated, 4 = High-Impact, 5 = Critical Escalation).",
         },
         includeImpactPolygon: {
           type: "boolean",
           default: true,
           description:
-            "Include auto-generated RFC-7946 GeoJSON Feature<Polygon> impact footprint.",
+            "When true (default), attach a map-ready GeoJSON (RFC-7946) polygon showing the affected footprint for ArcGIS, QGIS, or web maps.",
         },
         includeVerificationPacket: {
           type: "boolean",
           default: true,
           description:
-            "Include 20-second Editor Verification Packet with observed facts, telemetry non-claims, and 3-step checklist.",
+            "When true (default), attach a 20-second verification checklist with observed facts, explicit non-claims, and suggested verification steps.",
         },
       },
       additionalProperties: false,
@@ -131,7 +132,7 @@ const OFFLINE_TOOL_CATALOG = [
     title: "Check Location Airspace Risk",
     readOnlyHint: true,
     description:
-      "Evaluates active rotorcraft activity, watch-zone hover risk, matched public-domain government dispatch metadata, and local neighborhood dwell baseline around a target Southern California coordinate.",
+      "Check airspace activity and safety risk around one specific Southern California location (by latitude, longitude, and radius). Use this when asked what is flying near an address, campus, studio, stadium, hotel, or corridor (for example: SoFi Stadium at 33.9535, -118.339, Beverly Hills at 34.0736, -118.4004, or a Burbank studio lot). Returns nearby active police, fire, and news aircraft alerts, any Watch-Zone hover hits, matched official public-record dispatches, a comparison against that neighborhood's normal helicopter visit length, and optional map-ready GeoJSON zones (RFC-7946). Medical air ambulances are excluded from security hover alerts, and private citizen aircraft appear only as \"Private helicopter\" or \"Private aircraft\". Coordinates outside the 80 nautical-mile Greater LA live circle (such as central San Diego) are clearly flagged. Read-only; runs in the free evaluation sandbox by default.",
     inputSchema: {
       type: "object",
       required: ["lat", "lon"],
@@ -140,13 +141,15 @@ const OFFLINE_TOOL_CATALOG = [
           type: "number",
           minimum: 32.0,
           maximum: 36.5,
-          description: "Target latitude in WGS84 decimal degrees.",
+          description:
+            "Target latitude in decimal degrees (WGS84), between 32.0 and 36.5. Examples: 34.0736 (Beverly Hills), 33.9535 (SoFi Stadium), 34.1478 (Burbank).",
         },
         lon: {
           type: "number",
           minimum: -121.5,
           maximum: -114.0,
-          description: "Target longitude in WGS84 decimal degrees.",
+          description:
+            "Target longitude in decimal degrees (WGS84), between -121.5 and -114.0. Examples: -118.4004 (Beverly Hills), -118.339 (SoFi Stadium), -118.3089 (Burbank).",
         },
         radiusKm: {
           type: "number",
@@ -154,19 +157,19 @@ const OFFLINE_TOOL_CATALOG = [
           maximum: 150.0,
           default: 5.0,
           description:
-            "Evaluation radius in kilometers around the target coordinate.",
+            "Search radius in kilometers around the target point (0.5 to 150 km; default 5.0). Typical values: 1 to 3 km for a single building, estate, or studio lot; 5 to 10 km for a neighborhood or corridor.",
         },
         includeBaseline: {
           type: "boolean",
           default: true,
           description:
-            "Attach local clean-room neighborhood dwell baseline when sample count is at least 8 visits (null otherwise).",
+            "When true (default), attach the neighborhood's normal helicopter dwell baseline so you can tell whether current hovering is unusual. Returns null if fewer than 8 clean historical visits exist.",
         },
         includeImpactPolygon: {
           type: "boolean",
           default: true,
           description:
-            "Include RFC-7946 GeoJSON impact polygon for matched active events.",
+            "When true (default), include map-ready GeoJSON (RFC-7946) impact zones for matched active events.",
         },
       },
       additionalProperties: false,
@@ -184,7 +187,7 @@ const OFFLINE_TOOL_CATALOG = [
     title: "Get Active Pursuit Corridors",
     readOnlyHint: true,
     description:
-      "Returns active moving pursuit tracks across Southern California with clean-room gtla_vector forward-projected stadium corridor GeoJSON polygons, inbound aircraft ETAs, public-domain CHP CAD road-blockage dispatches ahead, and Caltrans CWWP2 overhead signs, emergency closures, and highway cameras ahead (zero Google Routes polylines).",
+      "Track active moving police pursuits across Southern California and see where they are headed over the next 1 to 20 minutes. Use this when a security desk, fleet or autonomous-vehicle router, or newsroom needs advance warning of approaching chases and freeway closures. For each active pursuit, returns aircraft speed, heading, a forward-projected map-ready GeoJSON corridor polygon (RFC-7946, computed from live aircraft vectors with no Google Routes data), estimated aircraft arrival times ahead, and optional official CHP traffic-hazard dispatches along the projected path. Note: Caltrans highway signs (CMS), lane closures (LCS), and camera links currently reflect sandbox preview fixtures rather than live Caltrans telemetry. Read-only; returns an empty list when no pursuits are active.",
     inputSchema: {
       type: "object",
       properties: {
@@ -193,7 +196,8 @@ const OFFLINE_TOOL_CATALOG = [
           minimum: 1,
           maximum: 20,
           default: 8,
-          description: "Forward geometric projection window in minutes.",
+          description:
+            "How many minutes ahead of each active pursuit to project the path (1 to 20 minutes; default 8). Use 5 for nearby intersections or 10 to 15 for freeway routing warnings.",
         },
         corridorHalfWidthKm: {
           type: "number",
@@ -201,19 +205,19 @@ const OFFLINE_TOOL_CATALOG = [
           maximum: 6.0,
           default: 1.5,
           description:
-            "Lateral buffer half-width in kilometers for the RFC-7946 pursuit_corridor polygon.",
+            "Half-width in kilometers on each side of the projected path (0.3 to 6.0 km; default 1.5, producing a 3 km wide GeoJSON corridor polygon).",
         },
         includeChpDispatchesAhead: {
           type: "boolean",
           default: true,
           description:
-            "Attach official CHP CAD traffic hazards and lane blockages along the projected vector.",
+            "When true (default), attach official CHP CAD road-blockage and traffic-hazard dispatches strictly ahead of each pursuit.",
         },
         includeCaltransCorridor: {
           type: "boolean",
           default: true,
           description:
-            "Overlay public-domain Caltrans CWWP2 Changeable Message Signs (CMS), unplanned lane closures (LCS), and verified cwwp2.dot.ca.gov highway cameras strictly ahead of each pursuit.",
+            "When true (default), include Caltrans overhead message signs (CMS), unplanned lane closures (LCS), and official cwwp2.dot.ca.gov camera links ahead of the pursuit (currently sandbox preview data only).",
         },
       },
       additionalProperties: false,
@@ -231,7 +235,7 @@ const OFFLINE_TOOL_CATALOG = [
     title: "Get Southern California Neighborhood Dwell Baseline",
     readOnlyHint: true,
     description:
-      "Returns historical per-agency helicopter dwell baselines (median, p95, p99, max hold duration, and 10+/20+ minute hold frequencies) across 332 Southern California neighborhoods (central San Diego currently excluded), emitting null when clean visits are below 8.",
+      "Look up normal historical helicopter visit lengths for a Southern California neighborhood and responding agency so you can tell routine patrols apart from unusual incidents. Use this to calibrate alert thresholds or compare neighborhoods (for example, typical LAPD visits last about 72 seconds in Beverly Hills vs. 5 to 17 minutes in Watts). Returns median, p95, p99, longest hold duration, and 10+/20+ minute hold frequencies across 332 Greater LA areas (central San Diego is currently outside the live 80 nm commercial circle). Returns null when fewer than 8 clean visits exist, and areaFound: false for unknown slugs. Read-only.",
     inputSchema: {
       type: "object",
       required: ["areaSlug"],
@@ -240,14 +244,14 @@ const OFFLINE_TOOL_CATALOG = [
           type: "string",
           pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$",
           description:
-            "Lowercase hyphenated Southern California neighborhood slug (for example: chinatown, beverly-hills, lincoln-heights, watts).",
+            "Lowercase hyphenated Southern California neighborhood slug (examples: beverly-hills, chinatown, studio-city, burbank, lincoln-heights, watts).",
         },
         agencyKey: {
           type: "string",
           enum: ["LAPD", "LASD", "CHP", "FIRE", "NEWS"],
           default: "LAPD",
           description:
-            "Responding aviation agency key for local dwell statistics.",
+            "Responding aviation agency for local dwell statistics (default: LAPD).",
         },
       },
       additionalProperties: false,
@@ -265,7 +269,7 @@ const OFFLINE_TOOL_CATALOG = [
     title: "Get Fixed-Wing Law-Enforcement & Wildfire Air-Tanker Activity",
     readOnlyHint: true,
     description:
-      "Evaluates Southern California fixed-wing law-enforcement/federal surveillance orbits (CHP GA8 Airvans, LASD King Air/C210) and wildfire tactical Air Attack / heavy air-tanker drops (CAL FIRE OV-10A, S-2T, C-130H, 10 Tanker DC-10 VLAT) while dropping commercial airliners, stripping Watch Duty, and redacting private planes to Private aircraft.",
+      "Check active fixed-wing law-enforcement surveillance planes (such as CHP GA8 Airvans and LASD planes) and wildfire Air Attack or heavy air tankers (such as CAL FIRE OV-10A, S-2T, C-130H, and DC-10 VLAT retardant drops) across Southern California. Use this when monitoring major wildfires, extended searches, or county-wide security events. Commercial airliners are filtered out automatically, and private citizen planes appear only as \"Private aircraft\" with owner details removed. Returns optional map-ready GeoJSON footprints (orbit circle or fire drop zone) and 20-second verification checklists. Read-only.",
     inputSchema: {
       type: "object",
       properties: {
@@ -280,7 +284,7 @@ const OFFLINE_TOOL_CATALOG = [
             ],
           },
           description:
-            "Optional mission filter (surveillance_orbit, wildfire_air_attack, heavy_air_tanker).",
+            "Optional mission filter: surveillance_orbit (police/federal orbits), wildfire_air_attack (command planes), or heavy_air_tanker (retardant drops).",
         },
         counties: {
           type: "array",
@@ -293,25 +297,25 @@ const OFFLINE_TOOL_CATALOG = [
           minimum: 1,
           maximum: 5,
           description:
-            "Optional minimum aerial severity hint level (1 Advisory through 5 Critical Escalation).",
+            "Optional minimum aerial severity hint (1 = Advisory through 5 = Critical Escalation).",
         },
         includeImpactPolygon: {
           type: "boolean",
           default: true,
           description:
-            "Include RFC-7946 GeoJSON impact polygon (orbit_perimeter or fire_drop_zone).",
+            "When true (default), include map-ready GeoJSON (RFC-7946) orbit_perimeter or fire_drop_zone polygon.",
         },
         includeVerificationPacket: {
           type: "boolean",
           default: true,
           description:
-            "Include 20-second Editor Verification Packet for each detected fixed-wing operation.",
+            "When true (default), include a 20-second verification checklist for each detected fixed-wing operation.",
         },
         includeUnmodeledBuildQueue: {
           type: "boolean",
           default: false,
           description:
-            "Include verified public-safety and air-tanker fixed-wing tails queued for 3D GLB modeling (excludes private planes and airlines).",
+            "Optional internal catalog flag listing verified public-safety and air-tanker aircraft queued for 3D modeling (excludes private planes and airlines).",
         },
       },
       additionalProperties: false,
@@ -329,7 +333,7 @@ const OFFLINE_TOOL_CATALOG = [
     title: "Prepare 30-Day Commercial Pilot Executive Brief",
     readOnlyHint: true,
     description:
-      "Generates a deterministic, ready-to-forward plain-English Executive Pilot Brief and pre-filled mailto:signals@gtla.live onboarding link tailored to an organization, operational use case, and target Southern California corridor (100% read-only; makes zero outbound network calls).",
+      "Draft a ready-to-forward plain-English 30-day pilot brief and pre-filled mailto:signals@gtla.live onboarding link tailored to a team's name, use case, and target Southern California neighborhood or corridor. Use this after evaluating the sandbox when someone wants to share a concise summary internally or request a live API key. 100% read-only and local: sends no emails and makes zero outbound network calls.",
     inputSchema: {
       type: "object",
       properties: {
@@ -341,12 +345,12 @@ const OFFLINE_TOOL_CATALOG = [
         useCase: {
           type: "string",
           description:
-            "Optional operational use case (for example: corporate campus security, assignment desk head-start, physical-risk AI agent, or Super Bowl LXI / major-event monitoring).",
+            "Optional operational use case (examples: corporate campus security, newsroom assignment desk, AI risk agent, or Super Bowl LXI / major-event monitoring).",
         },
         targetCorridor: {
           type: "string",
           description:
-            "Optional Southern California neighborhood slug or corridor name (for example: inglewood, burbank, chinatown, studio-city, or I-405 Sepulveda Pass).",
+            "Optional Southern California neighborhood or freeway corridor (examples: inglewood, burbank, chinatown, studio-city, or I-405 Sepulveda Pass).",
         },
       },
       additionalProperties: false,
@@ -420,7 +424,7 @@ function handleOfflineSingleMessage(msg) {
           version: SERVER_VERSION,
         },
         instructions:
-          "GTLA Airspace Signals evaluation sandbox. Explore live browser scenarios at https://gtla.live/signals or contact signals@gtla.live for a 30-day commercial pilot token.",
+          "GTLA Signals connects your AI assistant to Southern California airspace alerts: police helicopter holds, moving freeway chase corridors, wildfire air tankers, site risk checks, and neighborhood dwell baselines inside Greater LA's 80 nm circle (plus 58-county California wildfire feeds; central San Diego is outside live telemetry). Start with get_socal_active_events for a regional overview, check_location_airspace_risk for one address or venue, or get_active_pursuit_corridors for approaching chases. Runs free in the read-only evaluation sandbox today; email signals@gtla.live or visit https://gtla.live/signals for a 30-day live pilot key.",
         _meta: {
           feedMode: "evaluation_sandbox",
           cleanRoomVerified: true,

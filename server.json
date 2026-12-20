@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "live.gtla/gtla-airspace-intel",
   "title": "GTLA Airspace Signals",
-  "description": "Southern California airspace threat intel: pursuit corridors, wildfire tankers & security alerts.",
-  "version": "1.0.3",
+  "description": "Real-time LA airspace alerts: police holds, freeway chases, wildfire tankers, and site risk checks.",
+  "version": "1.0.4",
   "websiteUrl": "https://gtla.live/signals",
   "repository": {
     "url": "https://github.com/gtla-live/gtla-mcp-server",
@@ -28,7 +28,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer pilot token (or Bearer gtla_eval_sandbox_2026 for read-only evaluation sandbox).",
+          "description": "Optional pilot API key (or Bearer gtla_eval_sandbox_2026 for the free read-only sandbox).",
           "isRequired": false,
           "isSecret": true
         }
@@ -46,13 +46,13 @@
       "environmentVariables": [
         {
           "name": "GTLA_API_KEY",
-          "description": "Optional commercial pilot Bearer token from signals@gtla.live (defaults to gtla_eval_sandbox_2026 evaluation sandbox).",
+          "description": "Optional pilot API key from signals@gtla.live. Leave blank to try the free read-only sandbox.",
           "isRequired": false,
           "isSecret": true
         },
         {
           "name": "GTLA_MCP_URL",
-          "description": "Streamable-HTTP MCP endpoint URL (defaults to https://gtla.live/api/v1/commercial/mcp).",
+          "description": "Optional MCP endpoint override (defaults to https://gtla.live/api/v1/commercial/mcp).",
           "isRequired": false,
           "isSecret": false
         }

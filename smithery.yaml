@@ -1,4 +1,6 @@
 # Smithery configuration for @gtla/mcp-server (GTLA Airspace Signals)
+# Live Greater LA airspace alerts: police helicopter holds, freeway chase corridors,
+# wildfire air tankers, site risk checks, and map-ready GeoJSON.
 startCommand:
   type: stdio
   configSchema:
@@ -6,13 +8,13 @@ startCommand:
     properties:
       gtlaApiKey:
         type: string
-        title: GTLA Signals API Key
-        description: Optional commercial pilot Bearer token from signals@gtla.live. Leave blank or use gtla_eval_sandbox_2026 for the read-only clean-room evaluation sandbox.
+        title: GTLA Signals API Key (Optional)
+        description: Optional 30-day pilot or customer key from signals@gtla.live. Leave blank to try the free read-only sandbox with sample Southern California airspace scenarios.
         default: gtla_eval_sandbox_2026
       gtlaMcpUrl:
         type: string
         title: GTLA MCP Endpoint URL
-        description: Streamable-HTTP MCP endpoint URL.
+        description: Remote GTLA Signals MCP endpoint URL. Keep the default unless directed by GTLA support.
         default: https://gtla.live/api/v1/commercial/mcp
   commandFunction: |-
     (config) => ({
