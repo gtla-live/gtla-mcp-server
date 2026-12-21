@@ -13,12 +13,16 @@
     {
       "src": "https://gtla.live/icon-192.png",
       "mimeType": "image/png",
-      "sizes": ["192x192"]
+      "sizes": [
+        "192x192"
+      ]
     },
     {
       "src": "https://gtla.live/icon-512.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     }
   ],
   "remotes": [
@@ -39,7 +43,7 @@
     {
       "registryType": "npm",
       "identifier": "@gtla/mcp-server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
       },

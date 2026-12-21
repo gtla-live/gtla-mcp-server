@@ -1,6 +1,6 @@
 {
   "name": "@gtla/mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live Greater Los Angeles airspace alerts for AI agents and security teams: police helicopter holds, freeway chase corridors, wildfire air tankers, site risk checks, Watch-Zones, and GeoJSON maps with a free zero-signup sandbox.",
   "license": "MIT",
   "type": "module",

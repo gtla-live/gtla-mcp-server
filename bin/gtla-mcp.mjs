@@ -15,7 +15,7 @@
  *   GTLA_MCP_OFFLINE_SANDBOX  Set to "1" for deterministic offline protocol verification.
  */
 
-const PACKAGE_VERSION = "1.0.0";
+const PACKAGE_VERSION = "1.0.1";
 const SERVER_NAME = "gtla-airspace-intel";
 const SERVER_DISPLAY_NAME = "GTLA Airspace Signals MCP Server";
 const SERVER_VERSION = "2026-12-12";
