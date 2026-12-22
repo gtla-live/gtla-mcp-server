@@ -10,7 +10,7 @@
 
 # GTLA Signals MCP Server (`@gtla/mcp-server`)
 
-[![mcptry](https://mcptry.com/badge/live.gtla/gtla-airspace-intel)](https://mcptry.com/servers/live.gtla/gtla-airspace-intel) [![M8ven Score](https://m8ven.ai/badge/mcp/gtla-live-gtla-mcp-server-ydx2pj?v=25c5bd6d61fb0c386cd9ed7cd5f87e95)](https://m8ven.ai/mcp/gtla-live-gtla-mcp-server-ydx2pj?s=readme) [![gtla-live/gtla-mcp-server MCP server](https://glama.ai/mcp/servers/gtla-live/gtla-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/gtla-live/gtla-mcp-server) [![npm](https://img.shields.io/npm/v/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server)
+[![mcptry](https://mcptry.com/badge/live.gtla/gtla-airspace-intel)](https://mcptry.com/servers/live.gtla/gtla-airspace-intel) [![M8ven Score](https://m8ven.ai/badge/mcp/gtla-live-gtla-mcp-server-ydx2pj?v=25c5bd6d61fb0c386cd9ed7cd5f87e95)](https://m8ven.ai/mcp/gtla-live-gtla-mcp-server-ydx2pj?s=readme) [![GTLA Airspace Signals — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/live-gtla-gtla-airspace-intel?utm_source=badge) [![gtla-live/gtla-mcp-server MCP server](https://glama.ai/mcp/servers/gtla-live/gtla-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/gtla-live/gtla-mcp-server) [![npm](https://img.shields.io/npm/v/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@gtla/mcp-server)](https://www.npmjs.com/package/@gtla/mcp-server)
 
 **Know when police helicopters circle, freeway chases approach, or wildfire tankers launch over Southern California, in plain English, before the news calls.**
 
