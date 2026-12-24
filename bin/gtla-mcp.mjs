@@ -15,7 +15,7 @@
  *   GTLA_MCP_OFFLINE_SANDBOX  Set to "1" for deterministic offline protocol verification.
  */
 
-const PACKAGE_VERSION = "1.0.1";
+const PACKAGE_VERSION = "1.1.0";
 const SERVER_NAME = "gtla-airspace-intel";
 const SERVER_DISPLAY_NAME = "GTLA Airspace Signals MCP Server";
 const SERVER_VERSION = "2026-12-12";
@@ -132,7 +132,7 @@ const OFFLINE_TOOL_CATALOG = [
     title: "Check Location Airspace Risk",
     readOnlyHint: true,
     description:
-      "Check airspace activity and safety risk around one specific Southern California location (by latitude, longitude, and radius). Use this when asked what is flying near an address, campus, studio, stadium, hotel, or corridor (for example: SoFi Stadium at 33.9535, -118.339, Beverly Hills at 34.0736, -118.4004, or a Burbank studio lot). Returns nearby active police, fire, and news aircraft alerts, any Watch-Zone hover hits, matched official public-record dispatches, a comparison against that neighborhood's normal helicopter visit length, and optional map-ready GeoJSON zones (RFC-7946). Medical air ambulances are excluded from security hover alerts, and private citizen aircraft appear only as \"Private helicopter\" or \"Private aircraft\". Coordinates outside the 80 nautical-mile Greater LA live circle (such as central San Diego) are clearly flagged. Read-only; runs in the free evaluation sandbox by default.",
+      "Check airspace activity and safety risk around one specific Southern California location (by latitude, longitude, and radius). Use this when asked what is flying near an address, campus, studio, stadium, hotel, or corridor (for example: SoFi Stadium at 33.9535, -118.339, Beverly Hills at 34.0736, -118.4004, Downtown San Diego at 32.7157, -117.1611, or a Burbank studio lot). Returns nearby active police, fire, and news aircraft alerts, any Watch-Zone hover hits, matched official public-record dispatches, a comparison against that neighborhood's normal helicopter visit length, and optional map-ready GeoJSON zones (RFC-7946). Medical air ambulances are excluded from security hover alerts, and private citizen aircraft appear only as \"Private helicopter\" or \"Private aircraft\". Coordinates outside the 120 nautical-mile Southern California live circle (such as the Bay Area or Northern California) are clearly flagged. Read-only; runs in the free evaluation sandbox by default.",
     inputSchema: {
       type: "object",
       required: ["lat", "lon"],
@@ -235,7 +235,7 @@ const OFFLINE_TOOL_CATALOG = [
     title: "Get Southern California Neighborhood Dwell Baseline",
     readOnlyHint: true,
     description:
-      "Look up normal historical helicopter visit lengths for a Southern California neighborhood and responding agency so you can tell routine patrols apart from unusual incidents. Use this to calibrate alert thresholds or compare neighborhoods (for example, typical LAPD visits last about 72 seconds in Beverly Hills vs. 5 to 17 minutes in Watts). Returns median, p95, p99, longest hold duration, and 10+/20+ minute hold frequencies across 332 Greater LA areas (central San Diego is currently outside the live 80 nm commercial circle). Returns null when fewer than 8 clean visits exist, and areaFound: false for unknown slugs. Read-only.",
+      "Look up normal historical helicopter visit lengths for a Southern California neighborhood and responding agency so you can tell routine patrols apart from unusual incidents. Use this to calibrate alert thresholds or compare neighborhoods (for example, typical LAPD visits last about 72 seconds in Beverly Hills vs. 5 to 17 minutes in Watts). Returns median, p95, p99, longest hold duration, and 10+/20+ minute hold frequencies across 332 calibrated Greater LA reference baselines (within 419 total tracked Southern California areas inside our 120 nm live circle, including San Diego County and Coachella Valley). Returns null when fewer than 8 clean visits exist, and areaFound: false for unknown slugs. Read-only.",
     inputSchema: {
       type: "object",
       required: ["areaSlug"],
@@ -389,6 +389,58 @@ const OFFLINE_TOOL_CATALOG = [
     },
   },
   {
+    name: "get_wildfire_response_latency",
+    title: "Get Wildfire Initial-Attack Latency Stopwatch & Statewide Saturation",
+    readOnlyHint: true,
+    description:
+      "Retrieve clean-room California wildfire initial-attack latency stopwatches, observed low-altitude drop-pattern pass summaries, tanker-base and field water-dip reload turnarounds across 21 California air tanker bases and helibases, per-county latency rollups, and statewide airborne firefighting saturation paired with NIFC WFIGS acreage/containment, active NWS Red Flag Warnings, and nearby Cal OES power outages. Built for wildfire insurers, electric utilities, and catastrophe modelers. Reports observed aircraft flight geometry, published airframe rated tank capacity (airframeRatedTankGallons / cumulativeRatedCapacityGal), and official public records only: never claims measured water or retardant gallons dropped, fire ignition cause, casualties, or liability, and returns null dispatch latency whenever official government dispatch timestamps are unverified. Live clean-room ledger capture began Dec 23, 2026; runs in clearly labeled evaluation_sandbox sample preview mode by default without a live subscriber key. Read-only.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        county: {
+          type: "string",
+          description:
+            "Optional California county filter (examples: Orange, Los Angeles, Riverside, Ventura, San Diego, San Bernardino). Omit for statewide summary.",
+        },
+        status: {
+          type: "string",
+          enum: ["active", "concluded", "all"],
+          default: "all",
+          description:
+            "Optional wildfire stopwatch lifecycle filter: active, concluded, or all (default: all).",
+        },
+        onlyRedFlag: {
+          type: "boolean",
+          default: false,
+          description:
+            "When true, return only wildfire incidents occurring under an active NWS Red Flag fire-weather warning.",
+        },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: 25,
+          default: 10,
+          description:
+            "Maximum number of incident stopwatches to return (1 to 25; default 10).",
+        },
+        includeBaseCatalog: {
+          type: "boolean",
+          default: false,
+          description:
+            "When true, include the 21-facility California air tanker base and helibase coordinate catalog (Van Nuys, Fox Field, San Bernardino, Hemet-Ryan, Ramona, McClellan, Fresno, Redding, and 13 more).",
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Get Wildfire Initial-Attack Latency Stopwatch & Statewide Saturation",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  {
     name: "prepare_pilot_request",
     title: "Prepare 30-Day Commercial Pilot Executive Brief",
     readOnlyHint: true,
@@ -417,6 +469,167 @@ const OFFLINE_TOOL_CATALOG = [
     },
     annotations: {
       title: "Prepare 30-Day Commercial Pilot Executive Brief",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  {
+    name: "assess_wildfire_portfolio_exposure",
+    title: "Assess California Wildfire Portfolio Air-Support Exposure",
+    readOnlyHint: true,
+    description:
+      "Score 1 to 25 California properties (by latitude/longitude, optional label or ZIP) against the 21 California air tanker and Firehawk bases (top 3 nearest bases with straight-line cruise transit estimates for Firehawk ~130 kt, S-2T ~220 kt, and Large Air Tankers ~280 kt), nearest county initial-attack latency benchmarks from GTLA's proprietary clean-room operational ledger, nearby electric-utility patrol activity, and active NWS Red Flag / Cal OES power outage status. Built for wildfire insurers, reinsurers, catastrophe modelers, and utilities across all 58 California counties. Reports observed flight geometry, published base coordinates, and official public records only: not underwriting advice, never predicts fire spread, and never claims measured water or retardant gallons dropped, ignition cause, casualties, or liability. Read-only.",
+    inputSchema: {
+      type: "object",
+      required: ["properties"],
+      properties: {
+        properties: {
+          type: "array",
+          minItems: 1,
+          maxItems: 25,
+          items: {
+            type: "object",
+            required: ["lat", "lon"],
+            properties: {
+              id: {
+                type: "string",
+                description:
+                  "Optional customer property or policy reference ID.",
+              },
+              label: {
+                type: "string",
+                description:
+                  "Optional human-readable location label (examples: 'Malibu Canyon Parcel', 'Santa Rosa WUI Cluster', 'Truckee Timberline').",
+              },
+              zip: {
+                type: "string",
+                pattern: "^[0-9]{5}$",
+                description: "Optional 5-digit California ZIP code.",
+              },
+              lat: {
+                type: "number",
+                minimum: 32.0,
+                maximum: 42.5,
+                description:
+                  "Property latitude in decimal degrees (WGS84, California bounds 32.0 to 42.5).",
+              },
+              lon: {
+                type: "number",
+                minimum: -125.0,
+                maximum: -114.0,
+                description:
+                  "Property longitude in decimal degrees (WGS84, California bounds -125.0 to -114.0).",
+              },
+            },
+            additionalProperties: false,
+          },
+          description:
+            "Array of 1 to 25 California properties ({ id?, label?, zip?, lat, lon }) to evaluate for air-support proximity and active wildfire/utility risk context.",
+        },
+        includeNearestBases: {
+          type: "boolean",
+          default: true,
+          description:
+            "When true (default), attach the top 3 nearest California air tanker bases and helibases with straight-line estimatedCruiseMinutes for Firehawk (~130 kt), S-2T (~220 kt), and Large Air Tankers (~280 kt).",
+        },
+        includeUtilityContext: {
+          type: "boolean",
+          default: true,
+          description:
+            "When true (default), include nearby electric-utility helicopter patrol activity, active NWS Red Flag Warning status, and nearby Cal OES power outage status.",
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Assess California Wildfire Portfolio Air-Support Exposure",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  {
+    name: "get_statewide_fire_resource_saturation",
+    title: "Get Statewide California Fire Resource Saturation & Drawdown Index",
+    readOnlyHint: true,
+    description:
+      "Measure real-time and peak California firefighting aviation drawdown across all 58 counties (or filtered to Southern California vs. Northern/Central California). Returns airborne counts of water helitankers, retardant air tankers, amphibious scoopers, and Air Attack command planes, active wildfire incidents currently drawing aerial suppression assets, a deterministic drawdownLevel (baseline, elevated, high, or strained) with plain-English contention commentary, and optional California tanker-base catalog. Runs against the live clean-room ledger for authenticated keys (clearly labeled sandbox_preview without a live key). Reports observed flight geometry and official public records only; never claims measured gallons dropped or suppression efficacy. Read-only.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        region: {
+          type: "string",
+          enum: ["statewide", "socal", "norcal"],
+          default: "statewide",
+          description:
+            "California region filter: statewide (all 58 counties, default), socal (south of 35.8N), or norcal (Central & Northern California at or north of 35.8N).",
+        },
+        includeActiveIncidents: {
+          type: "boolean",
+          default: true,
+          description:
+            "When true (default), list active wildfire incidents currently drawing aerial firefighting assets in the requested region.",
+        },
+        includeBaseCatalog: {
+          type: "boolean",
+          default: false,
+          description:
+            "When true, attach the California air tanker base and helibase coordinate catalog filtered by region.",
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Get Statewide California Fire Resource Saturation & Drawdown Index",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  {
+    name: "get_property_airspace_quietness_score",
+    title: "Get Property Airspace Quietness Score & Acoustic Disruption Profile",
+    readOnlyHint: true,
+    description:
+      "Score a Southern California neighborhood or property coordinate (by areaSlug or lat+lon) on a 0-to-100 Airspace Quietness Score (100 = quietest) backed by California Title 21 CNEL acoustic burden modeling, nighttime orbit counts (22:00-07:00 PT), 30-day pass totals, 8-class operator mix (lapd, lasd, chp, fire, news, medical, military, private; zero private owner names, tails, or hexes), optional 24-hour LA-local hour profile, and GTLA-exclusive first-party resident disruption telemetry (attention multiplier and corroborated resident events). Built for PropTech, luxury real estate, hospitality, and eVTOL vertiport siting. Live acoustic and resident disruption ledger capture began Dec 23, 2026; honestly distinguishes live_ledger vs. building_archive_preview / sandbox_preview. Estimated ground-level acoustic modeling and aggregate web traffic only: not FAA Part 36 sound-meter certification or real-estate appraisal. Read-only.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        areaSlug: {
+          type: "string",
+          pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          description:
+            "Optional lowercase hyphenated Southern California neighborhood slug (examples: beverly-hills, chinatown, hollywood, burbank, watts, studio-city, downtown-san-diego). Provide either areaSlug or both lat and lon.",
+        },
+        lat: {
+          type: "number",
+          minimum: 32.0,
+          maximum: 42.5,
+          description:
+            "Optional property latitude in decimal degrees (WGS84). Must be paired with lon when areaSlug is omitted.",
+        },
+        lon: {
+          type: "number",
+          minimum: -125.0,
+          maximum: -114.0,
+          description:
+            "Optional property longitude in decimal degrees (WGS84). Must be paired with lat when areaSlug is omitted.",
+        },
+        includeHourlyProfile: {
+          type: "boolean",
+          default: true,
+          description:
+            "When true (default), include the 24-hour America/Los_Angeles local-hour pass distribution array (byHour, indices 0 through 23).",
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Get Property Airspace Quietness Score & Acoustic Disruption Profile",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -484,7 +697,7 @@ function handleOfflineSingleMessage(msg) {
           version: SERVER_VERSION,
         },
         instructions:
-          "GTLA Signals connects your AI assistant to Southern California airspace alerts: police helicopter holds, moving freeway chase corridors, wildfire air tankers, electric-utility powerline fault patrols (for wildfire insurers and subrogation desks), site risk checks, and neighborhood dwell baselines inside Greater LA's 80 nm circle (plus 58-county California wildfire feeds; central San Diego is outside live telemetry). Start with get_socal_active_events for a regional overview, check_location_airspace_risk for one address or venue, get_active_pursuit_corridors for approaching chases, or get_utility_powerline_patrols for Red Flag / outage grid inspections. Runs free in the read-only evaluation sandbox today; email signals@gtla.live or visit https://gtla.live/signals for a 30-day live pilot key.",
+          "GTLA Signals connects your AI assistant to California airspace intelligence across 11 read-only MCP tools: police helicopter holds, moving freeway chase corridors, wildfire air tankers, wildfire initial-attack latency stopwatches, statewide 58-county aerial firefighting resource drawdown & saturation, insurer wildfire portfolio exposure scoring (21 California bases), electric-utility powerline fault patrols, neighborhood dwell baselines, and PropTech/eVTOL property airspace quietness scores (California Title 21 CNEL + GTLA-exclusive first-party resident disruption metrics). Start with get_socal_active_events for a regional overview, check_location_airspace_risk for one site, assess_wildfire_portfolio_exposure for up to 25 California properties, get_statewide_fire_resource_saturation for statewide aerial drawdown, or get_property_airspace_quietness_score for acoustic quietness. Runs free in the read-only evaluation sandbox today; email signals@gtla.live or visit https://gtla.live/signals for a 30-day live pilot key.",
         _meta: {
           feedMode: "evaluation_sandbox",
           cleanRoomVerified: true,

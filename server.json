@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "live.gtla/gtla-airspace-intel",
   "title": "GTLA Airspace Signals",
-  "description": "Real-time LA airspace alerts: police holds, freeway chases, wildfire tankers, and site risk checks.",
-  "version": "1.0.4",
+  "description": "58-county CA airspace, wildfire latency, insurer portfolio exposure, chases & quietness MCP.",
+  "version": "1.1.0",
   "websiteUrl": "https://gtla.live/signals",
   "repository": {
     "url": "https://github.com/gtla-live/gtla-mcp-server",
@@ -43,7 +43,7 @@
     {
       "registryType": "npm",
       "identifier": "@gtla/mcp-server",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "transport": {
         "type": "stdio"
       },

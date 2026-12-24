@@ -1,6 +1,7 @@
 # Smithery configuration for @gtla/mcp-server (GTLA Airspace Signals)
-# Live Greater LA airspace alerts: police helicopter holds, freeway chase corridors,
-# wildfire air tankers, site risk checks, and map-ready GeoJSON.
+# Live 58-county California airspace intelligence (11 read-only tools):
+# wildfire initial-attack latency, insurer portfolio exposure, aerial saturation,
+# police helicopter holds, freeway chases, utility patrols, airspace quietness, and GeoJSON.
 startCommand:
   type: stdio
   configSchema:
@@ -9,7 +10,7 @@ startCommand:
       gtlaApiKey:
         type: string
         title: GTLA Signals API Key (Optional)
-        description: Optional 30-day pilot or customer key from signals@gtla.live. Leave blank to try the free read-only sandbox with sample Southern California airspace scenarios.
+        description: Optional 30-day pilot or customer key from signals@gtla.live. Leave blank to try the free read-only sandbox across all 11 California airspace, wildfire, utility, and quietness tools.
         default: gtla_eval_sandbox_2026
       gtlaMcpUrl:
         type: string
